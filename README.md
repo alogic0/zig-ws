@@ -1,6 +1,6 @@
 # zig-ws
 
-`zig-ws` is a WebSocket client library for Linux and Zig **0.17.0**. Its
+`zig-ws` is a WebSocket client library for Linux and Zig **0.17.1**. Its
 `ws` module sends and receives text and binary messages over `ws://` TCP
 connections and Unix domain sockets. A connection can stay open across
 requests and receive messages whenever the peer sends them.
