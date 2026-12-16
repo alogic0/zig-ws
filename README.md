@@ -12,7 +12,7 @@ From the directory containing your application's `build.zig.zon`, fetch the
 hash.
 
 ```sh
-zig fetch --save=zig_ws 'git+https://github.com/alogic0/zig-ws.git#deb93db8db3a93b557f1a77325f7aa6237da9fa7'
+zig fetch --save=zig_ws 'git+https://github.com/alogic0/zig-ws.git#3eef386fce222f461069aee0505acd94690564e5'
 ```
 
 In `build.zig`, add the import to the module that will use `@import("ws")`.
