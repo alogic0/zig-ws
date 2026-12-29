@@ -150,3 +150,11 @@ An independent package exercises both transports and out-of-order replies.
 For command-line examples and release checks, see the
 [project plan](https://github.com/alogic0/zig-ws/blob/main/PLAN.md#command-line-client).
 The library uses the [MIT license](LICENSE).
+
+## Release version
+
+Run `zig build version` to check and print the manifest version. For a
+release, run `zig build version -- set X.Y.Z`. The repository build uses
+`versions.zon` and the pinned `zig-package-version` tool. Consumers of the
+`ws` module skip that tool. Update the example commit and its matching
+version together when publishing a new setup example.
