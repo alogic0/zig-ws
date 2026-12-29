@@ -154,7 +154,8 @@ The library uses the [MIT license](LICENSE).
 ## Release version
 
 Run `zig build version` to check and print the manifest version. For a
-release, run `zig build version -- set X.Y.Z`. The repository build uses
-`versions.zon` and the pinned `zig-package-version` tool. Consumers of the
-`ws` module skip that tool. Update the example commit and its matching
-version together when publishing a new setup example.
+release, run `zig build version -- set X.Y.Z`. Only this step uses
+`versions.zon` and `zig-package-version`, pinned in `tools/version`. Run it
+online once before using `--system` for version checks. Ordinary builds and
+consumers need no release dependencies. Update the example commit and its
+matching version together when publishing a new setup example.

@@ -27,11 +27,18 @@ pub fn build(b: *std.Build) void {
     cli_tests.has_side_effects = true;
     b.step("test-cli", "Run local CLI fixtures with Python and jqz").dependOn(&cli_tests.step);
 
-    // Consumers can build the public module without fetching release tools.
+    // Keep the release tool outside the package's dependency graph.
     if (!b.isRoot()) return;
     const version_step = b.step("version", "Check and print the package version or set it with -- set X.Y.Z");
-    const updater = b.dependency("package_version", .{ .target = b.graph.host });
-    const run_version = b.addRunArtifact(updater.artifact("zig-package-version"));
+    const run_version = b.addSystemCommand(&.{ b.graph.zig_exe, "build", "--build-file", "tools/version/build.zig" });
+    if (b.graph.system_package_mode) {
+        const hash = @import("tools/version/build.zig.zon").dependencies.package_version.hash;
+        const ready = b.addCheckFile(b.path("tools/version/zig-pkg/" ++ hash ++ "/build.zig"), .{});
+        ready.setName("Check offline release tool (run zig build version online first)");
+        run_version.step.dependOn(&ready.step);
+        run_version.addArgs(&.{ "--system", "tools/version/zig-pkg" });
+    }
+    run_version.addArg("--");
     run_version.setCwd(b.path("."));
     run_version.addPassthruArgs();
     run_version.has_side_effects = true;

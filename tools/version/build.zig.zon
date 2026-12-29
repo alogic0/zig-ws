@@ -1,0 +1,14 @@
+.{
+    .name = .zig_ws_version_tools,
+    .version = "0.0.0",
+    .fingerprint = 0xecea220c1c15c4d,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .package_version = .{
+            .lazy = true,
+            .url = "git+https://github.com/alogic0/zig-package-version.git#c9fac4a533e1ff731c26c03bab97ff80d795b2d5",
+            .hash = "package_version-0.1.0-18r-wdPkAADvN5KiJwmfxcgQ7n6zNqtpfx657qC-GlEX",
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon" },
+}

@@ -16,7 +16,7 @@ jobs:
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
         with:
           version: ${{ steps.zig-version.outputs.version }}
-      - run: zig fmt --check build.zig build.zig.zon versions.zon src tests
+      - run: zig fmt --check build.zig build.zig.zon versions.zon tools/version/build.zig tools/version/build.zig.zon src tests
       - run: zig build version
       - run: zig build test -j2 --summary line
       - run: zig build test -j2 --summary line
